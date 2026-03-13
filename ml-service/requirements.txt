@@ -1,0 +1,10 @@
+fastapi==0.109.2
+uvicorn==0.27.1
+pydantic==2.6.1
+numpy==1.26.4
+pandas==2.2.0
+scikit-learn==1.4.0
+yfinance==0.2.36
+python-dotenv==1.0.1
+# tensorflow==2.15.0  # Uncomment for real LSTM model
+# transformers==4.37.2  # Uncomment for NLP sentiment analysis

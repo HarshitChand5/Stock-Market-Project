@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String        @id @default(uuid())
+  name         String
+  email        String        @unique
+  password     String
+  role         String        @default("USER")
+  balance      Float         @default(0)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  portfolios   Portfolio[]
+  sips         SIP[]
+  transactions Transaction[]
+  watchlists   Watchlist[]
+}
+
+model Portfolio {
+  id            String   @id @default(uuid())
+  userId        String
+  symbol        String
+  companyName   String
+  quantity      Int
+  purchasePrice Float
+  purchaseDate  DateTime @default(now())
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, symbol])
+}
+
+model Watchlist {
+  id          String   @id @default(uuid())
+  userId      String
+  symbol      String
+  companyName String
+  addedAt     DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, symbol])
+}
+
+model Transaction {
+  id                String   @id @default(uuid())
+  userId            String
+  type              String
+  amount            Float
+  status            String   @default("PENDING")
+  assetSymbol       String?
+  quantity          Int?
+  razorpayOrderId   String?
+  razorpayPaymentId String?
+  createdAt         DateTime @default(now())
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model SIP {
+  id          String   @id @default(uuid())
+  userId      String
+  symbol      String
+  amount      Float
+  frequency   String   @default("MONTHLY")
+  nextRunDate DateTime
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
